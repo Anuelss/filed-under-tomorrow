@@ -1,0 +1,23 @@
+"""Write one original excuse for forgetting a birthday."""
+
+import os
+from pathlib import Path
+
+
+LINE = (
+    "I remembered your birthday perfectly — I filed it under 'tomorrow' "
+    "and my brain kept auto-renewing the subscription."
+)
+
+assert 1 <= len(LINE) <= 200
+assert "\n" not in LINE
+
+
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
